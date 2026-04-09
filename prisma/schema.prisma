@@ -1,0 +1,20 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL") // Defaults to file:./dev.db
+}
+
+model Character {
+  id          String   @id @default(uuid())
+  image       String
+  name        String
+  status      String   // SQLite doesn't support enums natively; we use strings
+  gender      String   
+  description String
+}
